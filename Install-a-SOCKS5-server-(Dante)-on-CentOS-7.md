@@ -2,13 +2,6 @@ Welcome to the dante-on-systemd wiki!
 
 I have to give credit to these two links:
 
-https://github.com/weheartwebsites/SOCKS5/wiki/Install-a-SOCKS5-server-%28Dante%29-on-Debian-Wheezy
-
-and 
-
-https://fedoraproject.org/wiki/EPEL:SysVInitScripts?rd=Packaging:SysVInitScript#Initscript_template
-
-
 Compile
 
 $ apt-get install make gcc
@@ -92,6 +85,7 @@ lockfile=/var/lock/subsys/$prog
 start() {
    [ -x $exec ] || exit 5
    [ -f $config ] || exit 6
+    touch_pidfile
     echo -n $"Starting $prog: "
     # if not running, start it up here, usually something like "daemon $exec"
     daemon $exec
@@ -255,13 +249,19 @@ socks pass {
 #        method: none
 # }
 
-forwarding route to HTTP proxy
+#forwarding route to HTTP 1.0 proxy
 route {                                                                        
         from: 0.0.0.0/0 to: 0.0.0.0/0 via: 192.0.2.1 port = 3128
-        proxyprotocol: http_v1.1
-#        proxyprotocol: http_v1.0
+        proxyprotocol: http_v1.0
 	command: connect
 }
+
+#forwarding route to HTTP 1.1 proxy
+#route {                                                                        
+#        from: 0.0.0.0/0 to: 0.0.0.0/0 via: 192.0.2.1 port = 3128
+#        proxyprotocol: http_v1.1
+#	command: connect
+#}
 
 #forwarding route to UPnP device
 #route {                                                                        
@@ -276,3 +276,7 @@ Start SOCKS with the following command.
 
 $ systemctl start sockd -l
 
+Sources:
+
+https://github.com/weheartwebsites/SOCKS5/wiki/Install-a-SOCKS5-server-%28Dante%29-on-Debian-Wheezy
+https://fedoraproject.org/wiki/EPEL:SysVInitScripts?rd=Packaging:SysVInitScript#Initscript_template
