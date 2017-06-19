@@ -12,10 +12,15 @@ https://fedoraproject.org/wiki/EPEL:SysVInitScripts?rd=Packaging:SysVInitScript#
 Compile
 
 $ apt-get install make gcc
+
 $ cd /usr/src
+
 $ wget http://www.inet.no/dante/files/dante-1.4.2.tar.gz 
+
 $ tar xvfz dante-1.4.1.tar.gz
+
 $ cd dante-1.4.1
+
 $ ./configure \ --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-client --without-libwrap --without-bsdauth --without-gssapi --without-krb5 --without-upnp --without-pam
 
 $ make && make install
